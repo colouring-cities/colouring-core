@@ -4,7 +4,10 @@ import { SpinnerIcon } from './components/icons';
 
 import { useAuth } from './auth-context';
 
-export const PrivateRoute: React.FC<RouteProps> = ({component: Component, children, ...rest}) => {
+/** Route props with children limited to elements (rendered as-is, not called as a render function) */
+type ElementRouteProps = Omit<RouteProps, 'children'> & { children?: React.ReactNode };
+
+export const PrivateRoute: React.FC<ElementRouteProps> = ({component: Component, children, ...rest}) => {
     const { isAuthenticated, isLoading } = useAuth();
 
     return <Route
@@ -30,7 +33,7 @@ export const PrivateRoute: React.FC<RouteProps> = ({component: Component, childr
     />
 };
 
-export const AuthRoute: React.FC<RouteProps> = ({ component: Component, children, ...rest}) => {
+export const AuthRoute: React.FC<ElementRouteProps> = ({ component: Component, children, ...rest}) => {
     const { isAuthenticated } = useAuth();
 
     return <Route
