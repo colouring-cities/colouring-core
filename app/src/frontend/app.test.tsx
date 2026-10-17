@@ -1,9 +1,12 @@
 import type { Mock } from 'vitest';
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 
 import { App } from './app';
+
+// tell React that rendering in this test is wrapped in act()
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const originalFetch = global.fetch;
 
@@ -38,13 +41,18 @@ afterAll(() => {
 });
 
 describe('<App />', () => {
-    test('renders without exploding', () => {
+    test('renders without exploding', async () => {
         const div = document.createElement('div');
-        ReactDOM.render(
-            <MemoryRouter>
-                <App revisionId="0" />
-            </MemoryRouter>,
-            div
-        );
+        const root = createRoot(div);
+        // React 18 renders asynchronously; act() waits for the render to finish
+        await act(async () => {
+            root.render(
+                <MemoryRouter>
+                    <App revisionId="0" />
+                </MemoryRouter>
+            );
+        });
+        expect(div.innerHTML).not.toBe('');
+        act(() => root.unmount());
     });
 });
