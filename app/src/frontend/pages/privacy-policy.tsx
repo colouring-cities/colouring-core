@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { ccConfig as config } from '../../cc-config-values';
 
-const PrivacyPolicyPage: React.SFC<any> = () => (
+const PrivacyPolicyPage: React.FC<any> = () => (
     <article>
         <section className='main-col'>
             <h1 className='h1'>Privacy Policy & Platform Security</ h1>
