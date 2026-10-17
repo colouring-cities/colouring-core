@@ -5,6 +5,7 @@ interface InfoBoxProps {
     // https://react-bootstrap.github.io/components/alerts/
     // predefined valid values
     type?: 'info' | 'warning' | 'success' | 'danger' | 'dark'
+    children?: React.ReactNode;
 }
 
 const InfoBox: React.FC<InfoBoxProps> = ({msg, children, type = 'info'}) => (

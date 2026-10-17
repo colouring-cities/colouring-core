@@ -10,7 +10,7 @@ function createSeparator(separator: any, idx: number) {
     return React.cloneElement(separator, { key: 'sep-' + idx});
 }
 
-export const WithSeparator: React.FC<{ separator: any}> = ({ separator, children }) => {
+export const WithSeparator: React.FC<{ separator: any; children?: React.ReactNode }> = ({ separator, children }) => {
     const childrenArr = React.Children.toArray(children);
 
     for(let i=1; i < childrenArr.length; i += 2) {

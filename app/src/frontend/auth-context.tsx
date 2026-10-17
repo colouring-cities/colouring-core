@@ -47,6 +47,7 @@ const noop = () => {};
 
 interface AuthProviderProps {
     preloadedUser?: User;
+    children?: React.ReactNode;
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({

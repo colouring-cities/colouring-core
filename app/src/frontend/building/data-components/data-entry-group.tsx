@@ -10,6 +10,7 @@ interface DataEntryGroupProps {
     /** Whether the group should be collapsed initially */
     collapsed?: boolean;
     showCount?: boolean;
+    children?: React.ReactNode;
 }
 
 const DataEntryGroup: React.FunctionComponent<DataEntryGroupProps> = (props) => {

@@ -12,6 +12,7 @@ interface ToggleButtonProps {
     onChange: React.ChangeEventHandler<HTMLInputElement>;
     checkedClassName: string;
     uncheckedClassName: string;
+    children?: React.ReactNode;
 }
 
 const ToggleButton: React.FC<ToggleButtonProps> = ({

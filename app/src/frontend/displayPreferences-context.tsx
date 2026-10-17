@@ -63,7 +63,7 @@ export const DisplayPreferencesContext = createContext<DisplayPreferencesContext
 
 const noop = () => {};
 
-export const DisplayPreferencesProvider: React.FC<{}> = ({children}) => {
+export const DisplayPreferencesProvider: React.FC<{ children?: React.ReactNode }> = ({children}) => {
     const defaultVista = 'disabled'
     const defaultFlood = 'disabled'
     const defaultCreative = 'disabled'
