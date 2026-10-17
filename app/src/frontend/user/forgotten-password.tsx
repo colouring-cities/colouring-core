@@ -3,8 +3,7 @@ import React, { ChangeEvent, FormEvent } from 'react';
 import ErrorBox from '../components/error-box';
 import InfoBox from '../components/info-box';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 interface ForgottenPasswordState {
     success: boolean;

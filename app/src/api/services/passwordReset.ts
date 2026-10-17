@@ -8,8 +8,7 @@ import { validatePassword } from '../validation';
 import { transporter } from './email';
 import * as userService from './user';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 // pg-promise is a CommonJS module, so named imports are not available in the Vite dev server
 const { errors } = pg;

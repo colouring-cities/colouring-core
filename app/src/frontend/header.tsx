@@ -7,8 +7,7 @@ import { Logo } from './components/logo';
 import { WithSeparator } from './components/with-separator';
 import { useAuth } from './auth-context';
 
-import { CCConfig } from '../cc-config';
-let config: CCConfig = require('../cc-config.json')
+import { ccConfig as config } from '../cc-config-values';
 
 interface MenuLink {
     to: string;
