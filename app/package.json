@@ -16,7 +16,7 @@
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^1.2.30",
     "@fortawesome/free-solid-svg-icons": "^5.14.0",
-    "@fortawesome/react-fontawesome": "^0.1.11",
+    "@fortawesome/react-fontawesome": "^0.2.6",
     "@loadable/component": "^5.14.1",
     "@mapbox/sphericalmercator": "^1.1.0",
     "ajv": "^8.18.0",
