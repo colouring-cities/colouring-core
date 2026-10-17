@@ -21,6 +21,9 @@
     "es6": true,
     "jest": true
   },
+  "globals": {
+    "vi": "readonly"
+  },
   "parserOptions": {
     "ecmaVersion": 6,
     "sourceType": "module",

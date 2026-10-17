@@ -12,8 +12,8 @@ const testGroupToOrder = {
 
 const testAllowedGroups = Object.keys(testGroupToOrder);
 
-jest.mock('../../../dataAccess/landUse', () => ({
-    getLandUseOrderFromGroup: jest.fn((groups: string[]) => {
+vi.mock('../../../dataAccess/landUse', () => ({
+    getLandUseOrderFromGroup: vi.fn((groups: string[]) => {
         const orders = _.chain(groups).map(g => testGroupToOrder[g]).uniq().value();
 
         let result: string | null;
@@ -23,7 +23,7 @@ jest.mock('../../../dataAccess/landUse', () => ({
         
         return Promise.resolve(result);
     }),
-    isLandUseGroupAllowed: jest.fn((group: string) => {
+    isLandUseGroupAllowed: vi.fn((group: string) => {
         return testAllowedGroups.includes(group);
     })
 }));
@@ -31,7 +31,7 @@ jest.mock('../../../dataAccess/landUse', () => ({
 describe('updateLandUse()', () => {
 
     beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
     });
 
     it.each([

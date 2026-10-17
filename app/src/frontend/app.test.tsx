@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { MemoryRouter } from 'react-router-dom';
@@ -7,7 +8,7 @@ import { App } from './app';
 const originalFetch = global.fetch;
 
 beforeAll(() => {
-    global.fetch = jest.fn(() =>
+    global.fetch = vi.fn(() =>
         Promise.resolve({
             ok: true,
             status: 200,
@@ -21,15 +22,15 @@ beforeAll(() => {
             statusText: "OK",
             type: "basic",
             url: "",
-            clone: jest.fn(),
+            clone: vi.fn(),
             body: null,
             bodyUsed: false,
-            text: jest.fn(),
-            blob: jest.fn(),
-            formData: jest.fn(),
-            arrayBuffer: jest.fn(),
+            text: vi.fn(),
+            blob: vi.fn(),
+            formData: vi.fn(),
+            arrayBuffer: vi.fn(),
         })
-    ) as jest.Mock;
+    ) as Mock;
 });
 
 afterAll(() => {

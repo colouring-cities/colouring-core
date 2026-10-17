@@ -3,7 +3,7 @@ import * as editHistoryData from '../../dataAccess/editHistory'; // manually moc
 import { ArgumentError } from '../../errors/general';
 import { getGlobalEditHistory } from '../editHistory';
 
-jest.mock('../../dataAccess/editHistory');
+vi.mock('../../dataAccess/editHistory');
 
 const mockedEditHistoryData = editHistoryData as typeof import('../../dataAccess/__mocks__/editHistory');
 
@@ -22,7 +22,7 @@ describe('getGlobalEditHistory()', () => {
     
     beforeEach(() => mockedEditHistoryData.__setHistory(generateHistory(20)));
 
-    afterEach(() => jest.clearAllMocks());
+    afterEach(() => vi.clearAllMocks());
 
     it.each([
         [undefined, undefined],
