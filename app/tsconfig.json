@@ -9,7 +9,9 @@
         "moduleResolution": "bundler",
         "resolveJsonModule": true,
         "esModuleInterop": true,
-        "noImplicitAny": false
+        "noImplicitAny": false,
+        // don't check libraries' own .d.ts files (react-leaflet 4's reference a subpath its core package does not export)
+        "skipLibCheck": true
     },
     "files": [
         "./src/index.ts",
