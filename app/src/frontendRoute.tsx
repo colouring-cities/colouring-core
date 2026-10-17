@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
@@ -19,8 +20,24 @@ import asyncController from './api/routes/asyncController';
 import { ccConfig as config } from './cc-config-values';
 
 
-// reference packed assets
-const assets = require(process.env.RAZZLE_ASSETS_MANIFEST);
+/**
+ * Script and stylesheet tags for the browser bundle
+ * - production: hashed file names from the manifest written by 'vite build'
+ * - development: the source entry point, served by the Vite dev server (see dev-server.mjs)
+ */
+function getAssetTags(): string {
+    if (import.meta.env.DEV) {
+        return '<script type="module" src="/src/client.tsx"></script>';
+    }
+    // path relative to the app directory, the working directory of the server
+    const manifest = JSON.parse(fs.readFileSync('build/client/.vite/manifest.json', 'utf8'));
+    const entry = manifest['src/client.tsx'];
+    return [
+        ...(entry.css ?? []).map(file => `<link rel="stylesheet" href="/${file}">`),
+        `<script type="module" src="/${entry.file}"></script>`
+    ].join('\n');
+}
+const assetTags = getAssetTags();
 
 
 const frontendRoute = asyncController(async (req: express.Request, res: express.Response) => {
@@ -61,7 +78,7 @@ const frontendRoute = asyncController(async (req: express.Request, res: express.
             data.building.planning_data = planningData;
         }
         data.latestRevisionId = latestRevisionId;
-        renderHTML(context, data, req, res);
+        await renderHTML(context, data, req, res);
     } catch(error) {
         console.error(error);
         data.user = undefined;
@@ -69,11 +86,11 @@ const frontendRoute = asyncController(async (req: express.Request, res: express.
         data.user_verified = {}
         data.latestRevisionId = 0;
         context.status = 500;
-        renderHTML(context, data, req, res);
+        await renderHTML(context, data, req, res);
     }
 });
 
-function renderHTML(context, data, req, res) {
+async function renderHTML(context, data, req, res) {
     const markup = renderToString(
         <StaticRouter context={context} location={req.url}>
             <App
@@ -88,8 +105,7 @@ function renderHTML(context, data, req, res) {
     if (context.url) {
         res.redirect(context.url);
     } else {
-        res.status(context.status).send(
-            `<!doctype html>
+        let html = `<!doctype html>
     <html lang="">
     <head>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -123,16 +139,7 @@ function renderHTML(context, data, req, res) {
             font-style: normal;
           }
         </style>
-        ${
-            assets.client.css
-                ? `<link rel="stylesheet" href="${assets.client.css}">`
-                : ''
-            }
-        ${
-            process.env.NODE_ENV === 'production'
-                ? `<script src="${assets.client.js}" defer></script>`
-                : `<script src="${assets.client.js}" defer crossorigin></script>`
-            }
+        ${assetTags}
     </head>
     <body>
         <div id="root">${markup}</div>
@@ -140,8 +147,12 @@ function renderHTML(context, data, req, res) {
           window.__PRELOADED_STATE__ = ${serialize(data)}
         </script>
     </body>
-</html>`
-        );
+</html>`;
+        // in development, Vite adds its client and React Refresh scripts
+        if (res.locals.transformHtml) {
+            html = await res.locals.transformHtml(html);
+        }
+        res.status(context.status).send(html);
     }
 }
 

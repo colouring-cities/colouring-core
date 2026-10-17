@@ -6,8 +6,8 @@
   "license": "MIT",
   "scripts": {
     "clean": "rm -rf build",
-    "start": "razzle start",
-    "build": "razzle build",
+    "start": "node dev-server.mjs",
+    "build": "npm run clean && vite build && vite build --ssr",
     "test": "vitest run",
     "lint": "eslint --ext .tsx --ext .ts .",
     "typecheck": "tsc --noEmit -p .",
@@ -65,6 +65,7 @@
     "@types/webpack-env": "^1.18.8",
     "@typescript-eslint/eslint-plugin": "^4.22.0",
     "@typescript-eslint/parser": "^4.22.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^7.24.0",
     "eslint-plugin-jest": "^24.3.5",
     "eslint-plugin-react": "^7.23.2",
@@ -72,10 +73,8 @@
     "jsdom": "^29.1.1",
     "mini-css-extract-plugin": "^0.12.0",
     "postcss": "^8.5.23",
-    "razzle": "^4.0.4",
-    "razzle-dev-utils": "^4.0.4",
-    "razzle-plugin-typescript": "^4.0.4",
     "typescript": "^5.9.3",
+    "vite": "^8.3.4",
     "vitest": "^4.1.12",
     "webpack": "^5.104.1",
     "webpack-dev-server": "^3.11.0"
@@ -83,8 +82,5 @@
   "allowScripts": {
     "mapnik@4.5.9": true,
     "sharp@0.32.6": true
-  },
-  "overrides": {
-    "fork-ts-checker-webpack-plugin": "^6.5.3"
   }
 }
