@@ -1,10 +1,10 @@
 import { useQuery } from './use-query';
 import { parseJsonOrDefault } from '../../helpers';
 
-export function useMultiEditData(): [object, string] {
+export function useMultiEditData(): [object | undefined, string | undefined] {
     const query = useQuery();
     
-    let data: object, error: string;
+    let data: object | undefined, error: string | undefined;
     
     const dataString = query.data;
     if(dataString == undefined) {
