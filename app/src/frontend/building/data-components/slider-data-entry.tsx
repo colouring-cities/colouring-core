@@ -6,14 +6,14 @@ import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
 
 interface SliderDataEntryProps extends BaseDataEntryProps {
-    value?: number;
+    value?: number | null;
     placeholder?: string;
     dots?: boolean;
     max: number;
     min: number;
     votes?: number;
     average?: number;
-    onChange: (key: string, value: number) => void;
+    onChange: (key: string, value: number | null) => void;
 }
 
 const SliderDataEntry: React.FunctionComponent<SliderDataEntryProps> = (props) => {
