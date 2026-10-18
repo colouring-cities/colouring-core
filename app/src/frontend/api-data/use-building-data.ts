@@ -10,8 +10,8 @@ import { apiGet } from '../apiHelpers';
  * @param includeUserAttributes Should the building-user attributes be included in the result? This requires login session cookies to be present
  * @returns 
  */
-export function useBuildingData(buildingId: number, preloadedData: Building, includeUserAttributes: boolean = false): [Building, (updatedBuilding: Building) => void, () => void] {
-    const [buildingData, setBuildingData] = useState<Building>(preloadedData);
+export function useBuildingData(buildingId: number | undefined, preloadedData: Building | undefined, includeUserAttributes: boolean = false): [Building | undefined, (updatedBuilding: Building | undefined) => void, () => void] {
+    const [buildingData, setBuildingData] = useState<Building | undefined>(preloadedData);
     const [isOld, setIsOld] = useState<boolean>(preloadedData == undefined);
 
     const fetchData = useCallback(async () => {
@@ -40,7 +40,7 @@ export function useBuildingData(buildingId: number, preloadedData: Building, inc
         setIsOld(false);
     }, [buildingId]);
 
-    const updateData = useCallback((building: Building) => {
+    const updateData = useCallback((building: Building | undefined) => {
         if(building == undefined) {
             setBuildingData(building);
         } else {
