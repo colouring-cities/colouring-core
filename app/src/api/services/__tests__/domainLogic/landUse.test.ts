@@ -35,77 +35,41 @@ describe('updateLandUse()', () => {
     });
 
     it.each([
-        [{
-            landUseGroup: [],
-            landUseOrder: null
-        }, {
-            landUseGroup: ['Agriculture']
-        }, {
+        [['Agriculture'], {
             landUseGroup: ['Agriculture'],
             landUseOrder: 'Agriculture And Fisheries'
         }],
-
-        [{
-            landUseGroup: ['Agriculture'],
-            landUseOrder: 'Agriculture And Fisheries'
-        }, {
-            landUseGroup: ['Fisheries']
-        }, {
+        [['Fisheries'], {
             landUseGroup: ['Fisheries'],
             landUseOrder: 'Agriculture And Fisheries'
         }],
-
-        [{
-            landUseGroup: ['Agriculture'],
-            landUseOrder: 'Agriculture And Fisheries'
-        }, {
-            landUseGroup: ['Agriculture', 'Offices'],
-        }, {
+        [['Agriculture', 'Offices'], {
             landUseGroup: ['Agriculture', 'Offices'],
             landUseOrder: 'Mixed Use'
         }]
     ])('Should derive land use order from group',
-        async (landUse: LandUseState, landUseUpdate: Partial<LandUseState>, expectedUpdate: LandUseState) => {
-            const result = await updateLandUse(landUse, landUseUpdate);
+        async (landUseGroupUpdate: string[], expectedUpdate: LandUseState) => {
+            const result = await updateLandUse(landUseGroupUpdate);
 
             expect(result).toEqual(expectedUpdate);
         }
     );
 
-    it.each([
-        [{
-            landUseGroup: ['Agriculture'],
-            landUseOrder: 'Agriculture And Fisheries'
-        }, {
-            landUseGroup: []
-        }, {
+    it('Should have no land use order when there are no land use groups', async () => {
+        const result = await updateLandUse([]);
+
+        expect(result).toEqual({
             landUseGroup: [],
             landUseOrder: null
-        }],
-
-        [{
-            landUseGroup: ['Agriculture', 'Offices'],
-            landUseOrder: 'Mixed Use',
-        }, {
-            landUseGroup: ['Agriculture'],
-        }, {
-            landUseGroup: ['Agriculture'],
-            landUseOrder: 'Agriculture And Fisheries'
-        }]
-    ])('Should remove derived land use order when land use group is removed',
-        async (landUse: LandUseState, landUseUpdate: Partial<LandUseState>, expectedUpdate: LandUseState) => {
-            const result = await updateLandUse(landUse, landUseUpdate);
-
-            expect(result).toEqual(expectedUpdate);
-        }
-    );
+        });
+    });
 
     it.each([
         [['Blah'], "'Blah' is not a valid Land Use Group"],
         [['Agriculture', 'Zonk'], "'Zonk' is not a valid Land Use Group"],
         [['Zonk', 'Blah'], "'Zonk' is not a valid Land Use Group"]
     ])('Should throw ArgumentError when invalid land use group supplied', async (groups: string[], message: string) => {
-        const resultPromise = updateLandUse({landUseGroup: [], landUseOrder: null}, { landUseGroup: groups});
+        const resultPromise = updateLandUse(groups);
 
         await expect(resultPromise).rejects.toBeInstanceOf(ArgumentError);
         await expect(resultPromise).rejects.toHaveProperty('argumentName', 'landUseUpdate');
@@ -113,10 +77,7 @@ describe('updateLandUse()', () => {
     });
 
     it('Should throw ArgumentError when duplicate land use groups supplied', async () => {
-        const resultPromise = updateLandUse(
-            {landUseGroup: [], landUseOrder: null},
-            { landUseGroup: ['Agriculture', 'Agriculture']}
-        );
+        const resultPromise = updateLandUse(['Agriculture', 'Agriculture']);
 
         await expect(resultPromise).rejects.toBeInstanceOf(ArgumentError);
         await expect(resultPromise).rejects.toHaveProperty('argumentName', 'landUseUpdate');
