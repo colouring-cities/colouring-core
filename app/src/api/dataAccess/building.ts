@@ -96,11 +96,7 @@ export async function updateBuildingData(
             [revisionId, sets, buildingId]
         );
 
-        delete buildingRow.building_id;
-        delete buildingRow.geometry_id;
-        delete buildingRow.revision_id;
-
-        return buildingRow as BuildingAttributes;
+        return _.omit(buildingRow, ['building_id', 'geometry_id', 'revision_id']);
     } catch(error) {
         throw new DatabaseError(error);
     }
@@ -163,10 +159,7 @@ export async function updateBuildingUserData(
             [sets, buildingId, userId]
         );
 
-        delete buildingUserRow.building_id;
-        delete buildingUserRow.user_id;
-
-        return buildingUserRow;
+        return _.omit(buildingUserRow, ['building_id', 'user_id']);
     } catch(error) {
         throw new DatabaseError(error);
     }
