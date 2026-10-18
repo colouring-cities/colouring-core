@@ -26,7 +26,6 @@ const DataPickerDataEntry: React.FunctionComponent<DataPickerDataEntryProps> = (
                     <DatePicker 
                         showIcon
                         dateFormat="dd/MM/yyyy"
-                        slug={props.slug}
                         selected={date}
                         onChange={e => {
                             props.onChange(
