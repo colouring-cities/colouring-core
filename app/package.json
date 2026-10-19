@@ -77,5 +77,8 @@
   "allowScripts": {
     "mapnik@4.5.9": true,
     "sharp@0.32.6": true
+  },
+  "engines": {
+    "node": ">=20.19.0"
   }
 }
