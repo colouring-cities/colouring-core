@@ -3,9 +3,7 @@ import { parseJsonOrDefault } from '../../helpers';
 
 export function useMultiEditData(): [object | undefined, string | undefined] {
     const query = useQuery();
-    
-    let data: object | undefined, error: string | undefined;
-    
+
     const dataString = query.data;
     if(dataString == undefined) {
         return [undefined, undefined];
@@ -14,14 +12,14 @@ export function useMultiEditData(): [object | undefined, string | undefined] {
         return [undefined, 'Invalid parameters supplied'];
     }
 
-    data = parseJsonOrDefault(dataString);
+    const parsed: unknown = parseJsonOrDefault(dataString);
 
-    if(data == undefined) {
-        error = 'Invalid parameters supplied';
-    } else if(Object.values(data).some(x => x == undefined)) {
-        error = 'Cannot copy empty values';
-        data = undefined;
+    if(parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return [undefined, 'Invalid parameters supplied'];
+    }
+    if(Object.values(parsed).some(x => x == undefined)) {
+        return [undefined, 'Cannot copy empty values'];
     }
 
-    return [data, error];
+    return [parsed, undefined];
 }
