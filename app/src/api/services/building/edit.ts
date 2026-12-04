@@ -31,9 +31,9 @@ export async function editBuilding(
             userAttributes: processedUserAttributes
         } = await processBuildingUpdate(buildingId, { attributes, userAttributes }, t);
 
-        let resultUserAttributes: BuildingUserAttributes = null;
+        let resultUserAttributes: BuildingUserAttributes | null = null;
 
-        if(!_.isEmpty(processedUserAttributes)) {
+        if(processedUserAttributes != undefined && !_.isEmpty(processedUserAttributes)) {
             validateChangeSet(processedUserAttributes, false);
             resultUserAttributes = await buildingDataAccess
                 .updateBuildingUserData(buildingId, userId, processedUserAttributes, t);
@@ -49,9 +49,9 @@ export async function editBuilding(
             t
         );
 
-        let resultAttributes: BuildingAttributes = null;
+        let resultAttributes: BuildingAttributes | null = null;
 
-        let revisionId: string;
+        let revisionId: string | undefined;
 
         if(processedAttributes) {
             const oldAttributes = await buildingDataAccess.getBuildingData(buildingId, true, t);

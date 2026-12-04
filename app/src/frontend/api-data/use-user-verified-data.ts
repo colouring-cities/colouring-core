@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { UserVerified } from '../models/building';
 import { apiGet } from '../apiHelpers';
 
-export function useUserVerifiedData(buildingId: number, preloadedData: UserVerified): [UserVerified, (updatedBuilding: UserVerified) => void, () => void] {
-    const [userVerifyData, setUserVerifyData] = useState<UserVerified>(preloadedData);
+export function useUserVerifiedData(buildingId: number | undefined, preloadedData: UserVerified | undefined): [UserVerified | undefined, (updatedBuilding: UserVerified | undefined) => void, () => void] {
+    const [userVerifyData, setUserVerifyData] = useState<UserVerified | undefined>(preloadedData);
     const [isOld, setIsOld] = useState<boolean>(preloadedData == undefined);
 
     const fetchData = useCallback(async () => {
