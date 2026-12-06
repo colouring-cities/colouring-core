@@ -20,6 +20,40 @@ import asyncController from './api/routes/asyncController';
 import { ccConfig as config } from './cc-config-values';
 
 
+/** One record of the manifest written by 'vite build' */
+interface ManifestChunk {
+    file: string;
+    css?: string[];
+    imports?: string[];
+}
+
+/**
+ * Collect stylesheets of a chunk and of every chunk it imports statically.
+ * Vite injects CSS of dynamically imported chunks at runtime, but CSS of
+ * statically imported chunks must be linked from the HTML.
+ * See https://vite.dev/guide/backend-integration
+ */
+function collectChunks(
+    manifest: Record<string, ManifestChunk>,
+    key: string,
+    seen: Set<string>,
+    css: Set<string>,
+    preloads: Set<string>
+): void {
+    if (seen.has(key)) {
+        return;
+    }
+    seen.add(key);
+    const chunk = manifest[key];
+    for (const file of chunk.css ?? []) {
+        css.add(file);
+    }
+    for (const imported of chunk.imports ?? []) {
+        preloads.add(manifest[imported].file);
+        collectChunks(manifest, imported, seen, css, preloads);
+    }
+}
+
 /**
  * Script and stylesheet tags for the browser bundle
  * - production: hashed file names from the manifest written by 'vite build'
@@ -30,11 +64,16 @@ function getAssetTags(): string {
         return '<script type="module" src="/src/client.tsx"></script>';
     }
     // path relative to the app directory, the working directory of the server
-    const manifest = JSON.parse(fs.readFileSync('build/client/.vite/manifest.json', 'utf8'));
-    const entry = manifest['src/client.tsx'];
+    const manifest: Record<string, ManifestChunk> =
+        JSON.parse(fs.readFileSync('build/client/.vite/manifest.json', 'utf8'));
+    const entryKey = 'src/client.tsx';
+    const css = new Set<string>();
+    const preloads = new Set<string>();
+    collectChunks(manifest, entryKey, new Set<string>(), css, preloads);
     return [
-        ...(entry.css ?? []).map(file => `<link rel="stylesheet" href="/${file}">`),
-        `<script type="module" src="/${entry.file}"></script>`
+        ...Array.from(css, file => `<link rel="stylesheet" href="/${file}">`),
+        `<script type="module" src="/${manifest[entryKey].file}"></script>`,
+        ...Array.from(preloads, file => `<link rel="modulepreload" href="/${file}">`)
     ].join('\n');
 }
 const assetTags = getAssetTags();
