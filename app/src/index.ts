@@ -4,6 +4,8 @@
  */
 import http from 'http';
 
+// must come before ./server, which reads build files as soon as it is loaded
+import './checkWorkingDirectory';
 import app from './server';
 
 // src/server.tsx enables 'trust proxy' and secure session cookies only when Express sees
