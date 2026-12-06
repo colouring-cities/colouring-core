@@ -13,6 +13,7 @@ module.exports = {
             script: "./build/server.js",
             instances: 2,
             env: {
+                // required: build/server.js refuses to start without it (see app/src/index.ts)
                 NODE_ENV: "production",
                 PGHOST: "hostname",
                 PGPORT: 5432,
