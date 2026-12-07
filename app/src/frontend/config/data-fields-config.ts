@@ -303,7 +303,7 @@ export const buildingUserFields = {
 };
 
 
-export const dataFields = { /* eslint-disable @typescript-eslint/camelcase */
+export const dataFields = { /* eslint-disable camelcase */
     location_name: {
         category: Category.Location,
         title: "Building name (non-residential)",
