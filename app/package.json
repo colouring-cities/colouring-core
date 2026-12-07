@@ -66,7 +66,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^8.57.1",
     "eslint-plugin-jest": "^28.14.0",
-    "eslint-plugin-react": "^7.23.2",
+    "eslint-plugin-react": "^7.37.5",
     "jsdom": "^29.1.1",
     "postcss": "^8.5.23",
     "typescript": "^5.9.3",
