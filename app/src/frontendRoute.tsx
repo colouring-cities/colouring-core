@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
@@ -16,12 +17,66 @@ import { App } from './frontend/app';
 import { parseBuildingURL } from './parse';
 import asyncController from './api/routes/asyncController';
 
-import { CCConfig } from './cc-config';
-let config: CCConfig = require('./cc-config.json')
+import { ccConfig as config } from './cc-config-values';
 
 
-// reference packed assets
-const assets = require(process.env.RAZZLE_ASSETS_MANIFEST);
+/** One record of the manifest written by 'vite build' */
+interface ManifestChunk {
+    file: string;
+    css?: string[];
+    imports?: string[];
+}
+
+/**
+ * Collect stylesheets of a chunk and of every chunk it imports statically.
+ * Vite injects CSS of dynamically imported chunks at runtime, but CSS of
+ * statically imported chunks must be linked from the HTML.
+ * See https://vite.dev/guide/backend-integration
+ */
+function collectChunks(
+    manifest: Record<string, ManifestChunk>,
+    key: string,
+    seen: Set<string>,
+    css: Set<string>,
+    preloads: Set<string>
+): void {
+    if (seen.has(key)) {
+        return;
+    }
+    seen.add(key);
+    const chunk = manifest[key];
+    for (const file of chunk.css ?? []) {
+        css.add(file);
+    }
+    for (const imported of chunk.imports ?? []) {
+        preloads.add(manifest[imported].file);
+        collectChunks(manifest, imported, seen, css, preloads);
+    }
+}
+
+/**
+ * Script and stylesheet tags for the browser bundle
+ * - production: hashed file names from the manifest written by 'vite build'
+ * - development: the source entry point, served by the Vite dev server (see dev-server.mjs)
+ */
+function getAssetTags(): string {
+    if (import.meta.env.DEV) {
+        return '<script type="module" src="/src/client.tsx"></script>';
+    }
+    // path relative to the app directory, the working directory of the server
+    const manifest: Record<string, ManifestChunk> =
+        JSON.parse(fs.readFileSync('build/client/.vite/manifest.json', 'utf8'));
+    const entryKey = 'src/client.tsx';
+    const css = new Set<string>();
+    const preloads = new Set<string>();
+    collectChunks(manifest, entryKey, new Set<string>(), css, preloads);
+    return [
+        ...Array.from(css, file => `<link rel="stylesheet" href="/${file}">`),
+        `<script type="module" src="/${manifest[entryKey].file}"></script>`,
+        ...Array.from(preloads, file => `<link rel="modulepreload" href="/${file}">`)
+    ].join('\n');
+}
+const assetTags = getAssetTags();
 
 
 const frontendRoute = asyncController(async (req: express.Request, res: express.Response) => {
@@ -62,7 +117,7 @@ const frontendRoute = asyncController(async (req: express.Request, res: express.
             data.building.planning_data = planningData;
         }
         data.latestRevisionId = latestRevisionId;
-        renderHTML(context, data, req, res);
+        await renderHTML(context, data, req, res);
     } catch(error) {
         console.error(error);
         data.user = undefined;
@@ -70,11 +125,11 @@ const frontendRoute = asyncController(async (req: express.Request, res: express.
         data.user_verified = {}
         data.latestRevisionId = 0;
         context.status = 500;
-        renderHTML(context, data, req, res);
+        await renderHTML(context, data, req, res);
     }
 });
 
-function renderHTML(context, data, req, res) {
+async function renderHTML(context, data, req, res) {
     const markup = renderToString(
         <StaticRouter context={context} location={req.url}>
             <App
@@ -89,8 +144,7 @@ function renderHTML(context, data, req, res) {
     if (context.url) {
         res.redirect(context.url);
     } else {
-        res.status(context.status).send(
-            `<!doctype html>
+        let html = `<!doctype html>
     <html lang="">
     <head>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -124,16 +178,7 @@ function renderHTML(context, data, req, res) {
             font-style: normal;
           }
         </style>
-        ${
-            assets.client.css
-                ? `<link rel="stylesheet" href="${assets.client.css}">`
-                : ''
-            }
-        ${
-            process.env.NODE_ENV === 'production'
-                ? `<script src="${assets.client.js}" defer></script>`
-                : `<script src="${assets.client.js}" defer crossorigin></script>`
-            }
+        ${assetTags}
     </head>
     <body>
         <div id="root">${markup}</div>
@@ -141,8 +186,12 @@ function renderHTML(context, data, req, res) {
           window.__PRELOADED_STATE__ = ${serialize(data)}
         </script>
     </body>
-</html>`
-        );
+</html>`;
+        // in development, Vite adds its client and React Refresh scripts
+        if (res.locals.transformHtml) {
+            html = await res.locals.transformHtml(html);
+        }
+        res.status(context.status).send(html);
     }
 }
 

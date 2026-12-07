@@ -4,6 +4,7 @@ interface ListWrapperProps {
     listType?: 'ul' | 'ol';
     className?: string;
     elementClassName?: string;
+    children?: React.ReactNode;
 }
 
 export const ListWrapper: React.FC<ListWrapperProps> = (props) => {

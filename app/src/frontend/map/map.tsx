@@ -54,6 +54,7 @@ interface ColouringMapProps {
     mapColourScale: BuildingMapTileset;
     onMapColourScale: (x: BuildingMapTileset) => void;
     categoryMapDefinitions: CategoryMapDefinition[]
+    children?: React.ReactNode;
 }
 
 export const ColouringMap : FC<ColouringMapProps> = ({

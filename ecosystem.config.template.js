@@ -7,12 +7,15 @@ module.exports = {
     apps: [
         {
             name: "colouringlondon",
-            // the build serves static files from the relative path build/public,
-            // so the app must run with app/ as its working directory
+            // the server reads build/client/.vite/manifest.json, build/client/assets,
+            // public/ and map_styles/ relative to its working directory, so it must
+            // run with app/ as its working directory (it refuses to start otherwise,
+            // see app/src/checkWorkingDirectory.ts)
             cwd: "./app",
             script: "./build/server.js",
             instances: 2,
             env: {
+                // required: build/server.js refuses to start without it (see app/src/index.ts)
                 NODE_ENV: "production",
                 PGHOST: "hostname",
                 PGPORT: 5432,

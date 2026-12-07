@@ -1,6 +1,5 @@
 import { Category } from './categories-config';
-import { CCConfig } from '../../cc-config';
-let ccconfig: CCConfig = require('../../cc-config.json')
+import { ccConfig as ccconfig } from '../../cc-config-values';
 
 /*
  * Common list of Source Types, used in multiple menus

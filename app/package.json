@@ -6,9 +6,9 @@
   "license": "MIT",
   "scripts": {
     "clean": "rm -rf build",
-    "start": "razzle start",
-    "build": "razzle build",
-    "test": "razzle test --env=jsdom",
+    "start": "node dev-server.mjs",
+    "build": "npm run clean && vite build && vite build --ssr",
+    "test": "vitest run",
     "lint": "eslint --ext .tsx --ext .ts .",
     "typecheck": "tsc --noEmit -p .",
     "start:prod": "NODE_ENV=production node build/server.js"
@@ -16,8 +16,8 @@
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^1.2.30",
     "@fortawesome/free-solid-svg-icons": "^5.14.0",
-    "@fortawesome/react-fontawesome": "^0.1.11",
-    "@loadable/component": "^5.14.1",
+    "@fortawesome/react-fontawesome": "^0.2.6",
+    "@loadable/component": "^5.16.7",
     "@mapbox/sphericalmercator": "^1.1.0",
     "ajv": "^8.18.0",
     "ajv-formats": "^2.1.1",
@@ -28,21 +28,21 @@
     "express": "^4.22.2",
     "express-session": "^1.19.0",
     "geojson": "^0.5.0",
-    "leaflet": "^1.7.1",
+    "leaflet": "^1.9.4",
     "lodash": "^4.18.1",
     "mapnik": "^4.5.9",
     "markdown-to-jsx": "^7.4.0",
     "node-fs": "^0.1.7",
-    "nodemailer": "^6.4.11",
+    "nodemailer": "^10.6.4",
     "pg-format": "^1.0.4",
     "pg-promise": "^10.11.1",
     "query-string": "^6.13.1",
     "rc-slider": "^10.5.0",
-    "react": "^17.0.2",
-    "react-datepicker": "^4.11.0",
-    "react-dom": "^17.0.2",
-    "react-leaflet": "^3.1.0",
-    "react-router-dom": "^5.2.0",
+    "react": "^19.3.1",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^5.3.4",
     "serialize-javascript": "^6.0.0",
     "sharp": "^0.32.6",
     "use-throttle": "0.0.3"
@@ -51,57 +51,33 @@
     "@types/express": "^4.17.7",
     "@types/express-session": "^1.17.0",
     "@types/geojson": "^7946.0.7",
-    "@types/jest": "^26.0.22",
-    "@types/leaflet": "^1.7.0",
+    "@types/leaflet": "^1.9.22",
     "@types/loadable__component": "^5.13.3",
     "@types/lodash": "^4.14.168",
     "@types/mapbox__sphericalmercator": "^1.1.3",
-    "@types/node": "^12.12.53",
-    "@types/nodemailer": "^6.4.0",
+    "@types/node": "^20.19.43",
     "@types/pg-format": "^1.0.2",
-    "@types/react": "^17.0.93",
-    "@types/react-dom": "^17.0.26",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@types/react-router-dom": "^5.3.3",
     "@types/sharp": "^0.28.0",
-    "@types/webpack-env": "^1.16.0",
     "@typescript-eslint/eslint-plugin": "^4.22.0",
     "@typescript-eslint/parser": "^4.22.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^7.24.0",
     "eslint-plugin-jest": "^24.3.5",
     "eslint-plugin-react": "^7.23.2",
-    "html-webpack-plugin": "^4.5.2",
-    "mini-css-extract-plugin": "^0.12.0",
+    "jsdom": "^29.1.1",
     "postcss": "^8.5.23",
-    "razzle": "^4.0.4",
-    "razzle-dev-utils": "^4.0.4",
-    "razzle-plugin-typescript": "^4.0.4",
-    "ts-jest": "^26.5.5",
-    "typescript": "^4.2.4",
-    "webpack": "^5.104.1",
-    "webpack-dev-server": "^3.11.0"
-  },
-  "jest": {
-    "transform": {
-      "\\.(ts|tsx)$": "ts-jest",
-      "\\.css$": "<rootDir>/node_modules/razzle/config/jest/cssTransform.js",
-      "^(?!.*\\.(js|jsx|css|json)$)": "<rootDir>/node_modules/razzle/config/jest/fileTransform.js"
-    },
-    "testMatch": [
-      "<rootDir>/src/**/__tests__/**/*.(ts|js)?(x)",
-      "<rootDir>/src/**/?(*.)(spec|test).(ts|js)?(x)"
-    ],
-    "moduleFileExtensions": [
-      "ts",
-      "tsx",
-      "js",
-      "json"
-    ],
-    "collectCoverageFrom": [
-      "src/**/*.{js,jsx,ts,tsx}"
-    ]
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4",
+    "vitest": "^4.1.12"
   },
   "allowScripts": {
     "mapnik@4.5.9": true,
     "sharp@0.32.6": true
+  },
+  "engines": {
+    "node": ">=20.19.0"
   }
 }

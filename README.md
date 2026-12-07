@@ -46,6 +46,8 @@ _Last updated March 2022_
 #### Create a production version of the application:
 
 We also have documentation on setting up a production environment here: [setup-production-environment](https://github.com/colouring-cities/ccrp-technical-manual/wiki/Setting-Up-A-Production-Environment).
+
+The production server (`app/build/server.js`, built by `npm run build`) must run with `NODE_ENV=production`, and refuses to start without it. This setting enables secure session cookies and hides error details from visitors. The pm2 template [ecosystem.config.template.js](ecosystem.config.template.js) sets it, as does `npm run start:prod`.
   
 _Last updated December 2021_
 

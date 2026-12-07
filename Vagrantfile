@@ -19,8 +19,8 @@ Vagrant.configure("2") do |config|
   # via 127.0.0.1 to disable public access
   # dev node process
   config.vm.network "forwarded_port", guest: 3000, host: 3000, host_ip: "127.0.0.1"
-  # dev (node helper process)
-  config.vm.network "forwarded_port", guest: 3001, host: 3001, host_ip: "127.0.0.1"
+  # Vite's hot module reloading WebSocket (its default port when used as middleware, see app/dev-server.mjs)
+  config.vm.network "forwarded_port", guest: 24678, host: 24678, host_ip: "127.0.0.1"
   # Postgres
   config.vm.network "forwarded_port", guest: 5432, host: 6543, host_ip: "127.0.0.1"
 

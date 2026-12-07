@@ -9,8 +9,10 @@ import { getBbox, TILE_SIZE } from "../util";
 
 
 // polygon.xml is bundled as a string, so tell mapnik where relative file
-// references in it should resolve from (server runs as app/build/server.js)
-const MAP_STYLES_DIR = path.join(__dirname, '..', 'map_styles');
+// references in it should resolve from. Resolved against the working directory
+// (the app directory, as for public/ in src/server.tsx), because __dirname is not
+// defined when the Vite dev server loads this file as an ES module.
+const MAP_STYLES_DIR = path.resolve('map_styles');
 
 const TILE_BUFFER_SIZE = 64;
 const PROJ4_STRING = '+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs +over';

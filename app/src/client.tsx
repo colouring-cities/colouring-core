@@ -3,14 +3,15 @@
  *
  */
 import React from 'react';
-import { hydrate } from 'react-dom';
+import { hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 import { App } from './frontend/app';
 
 const data = (window as any).__PRELOADED_STATE__; // TODO: remove any
 
-hydrate(
+hydrateRoot(
+    document.getElementById('root'),
     <BrowserRouter>
         <App
             user={data.user}
@@ -18,10 +19,5 @@ hydrate(
             user_verified={data.user_verified}
             revisionId={data.latestRevisionId}
         />
-    </BrowserRouter>,
-    document.getElementById('root')
+    </BrowserRouter>
 );
-
-if (module.hot) {
-    module.hot.accept();
-}

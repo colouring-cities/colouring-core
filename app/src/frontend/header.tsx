@@ -7,8 +7,7 @@ import { Logo } from './components/logo';
 import { WithSeparator } from './components/with-separator';
 import { useAuth } from './auth-context';
 
-import { CCConfig } from '../cc-config';
-let config: CCConfig = require('../cc-config.json')
+import { ccConfig as config } from '../cc-config-values';
 
 interface MenuLink {
     to: string;
@@ -186,19 +185,19 @@ const Menu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => {
     );
 };
 
-const InternalNavLink: React.FC<{to: string; onClick: () => void}> = ({ to, onClick, children}) => (
+const InternalNavLink: React.FC<{to: string; onClick: () => void; children?: React.ReactNode}> = ({ to, onClick, children}) => (
     <NavLink className="nav-link" to={to} onClick={onClick}>
         {children}
     </NavLink>
 );
 
-const ExternalNavLink: React.FC<{to: string}> = ({ to, children }) => (
+const ExternalNavLink: React.FC<{to: string; children?: React.ReactNode}> = ({ to, children }) => (
     <a className="nav-link" href={to} target="_blank">
         {children}
     </a>
 );
 
-const LinkStub: React.FC<{note: string}> = ({note, children}) => (
+const LinkStub: React.FC<{note: string; children?: React.ReactNode}> = ({note, children}) => (
     <a className="nav-link disabled">
         {children}
         <span className="link-note">{note}</span>

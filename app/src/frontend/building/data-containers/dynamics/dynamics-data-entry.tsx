@@ -15,7 +15,7 @@ import DataTitle, { DataTitleCopyable } from '../../data-components/data-title';
 
 type DemolishedBuilding = (BuildingAttributes['demolished_buildings'][number]);
 
-export const DynamicsBuildingPane: React.FC<{className?: string}> = ({children, className}) => (
+export const DynamicsBuildingPane: React.FC<{className?: string; children?: React.ReactNode}> = ({children, className}) => (
     <div className={`dynamics-building-pane ${className ?? ''}`} >
         {children}
     </div>

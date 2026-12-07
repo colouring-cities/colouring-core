@@ -3,7 +3,7 @@ import React, { useState, Fragment } from 'react';
 import './sidebar.css';
 import { BackIcon, ForwardIcon } from '../components/icons';
 
-const Sidebar: React.FC<{}> = (props) => {
+const Sidebar: React.FC<{ children?: React.ReactNode }> = (props) => {
     const [collapsed, setCollapsed] = useState(true);
 
     return (
