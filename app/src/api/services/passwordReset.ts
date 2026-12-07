@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import type { SendMailOptions } from 'nodemailer';
 import pg from 'pg-promise';
 import url, { URL } from 'url';
 
@@ -48,7 +48,7 @@ class TokenVerificationError extends Error {
     }
 }
 
-function getPasswordResetEmail(email: string, token: string, siteOrigin: string): nodemailer.SendMailOptions {
+function getPasswordResetEmail(email: string, token: string, siteOrigin: string): SendMailOptions {
     const linkUrl = new URL(siteOrigin);
     linkUrl.pathname = '/password-reset.html';
     linkUrl.search = `?token=${token}`;
