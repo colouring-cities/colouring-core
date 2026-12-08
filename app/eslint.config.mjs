@@ -1,7 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
-import jest from "eslint-plugin-jest";
 import react from "eslint-plugin-react";
+import vitest from "@vitest/eslint-plugin";
 import globals from "globals";
 import tsParser from "@typescript-eslint/parser";
 import path from "node:path";
@@ -24,13 +24,11 @@ export default defineConfig([
             "eslint:recommended",
             "plugin:@typescript-eslint/eslint-recommended",
             "plugin:@typescript-eslint/recommended",
-            "plugin:jest/recommended",
             "plugin:react/recommended",
         ),
 
         plugins: {
             "@typescript-eslint": typescriptEslint,
-            jest,
             react,
         },
 
@@ -39,8 +37,6 @@ export default defineConfig([
                 ...globals.browser,
                 ...globals.commonjs,
                 ...globals.node,
-                ...globals.jest,
-                vi: "readonly",
             },
 
             parser: tsParser,
@@ -55,10 +51,6 @@ export default defineConfig([
         },
 
         settings: {
-            jest: {
-                version: 29,
-            },
-
             react: {
                 version: "detect",
             },
@@ -90,6 +82,16 @@ export default defineConfig([
 
             "prefer-const": "warn",
             "react/prop-types": "off",
+        },
+    },
+    {
+        files: ["**/*.{test,spec}.{ts,tsx}", "**/__tests__/**"],
+        ...vitest.configs.recommended,
+
+        languageOptions: {
+            globals: {
+                ...globals.vitest,
+            },
         },
     },
 ]);
