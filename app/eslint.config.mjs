@@ -37,7 +37,6 @@ export default defineConfig([
                 ...globals.browser,
                 ...globals.commonjs,
                 ...globals.node,
-                ...globals.vitest,
             },
 
             parser: tsParser,
@@ -88,5 +87,11 @@ export default defineConfig([
     {
         files: ["**/*.{test,spec}.{ts,tsx}", "**/__tests__/**"],
         ...vitest.configs.recommended,
+
+        languageOptions: {
+            globals: {
+                ...globals.vitest,
+            },
+        },
     },
 ]);
