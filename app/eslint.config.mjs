@@ -86,7 +86,7 @@ export default defineConfig([
         },
     },
     {
-        files: ["**/*.test.ts", "**/*.test.tsx", "**/__tests__/**"],
+        files: ["**/*.{test,spec}.{ts,tsx}", "**/__tests__/**"],
         ...vitest.configs.recommended,
     },
 ]);
