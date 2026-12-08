@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import react from "eslint-plugin-react";
+import vitest from "@vitest/eslint-plugin";
 import globals from "globals";
 import tsParser from "@typescript-eslint/parser";
 import path from "node:path";
@@ -83,5 +84,9 @@ export default defineConfig([
             "prefer-const": "warn",
             "react/prop-types": "off",
         },
+    },
+    {
+        files: ["**/*.test.ts", "**/*.test.tsx", "**/__tests__/**"],
+        ...vitest.configs.recommended,
     },
 ]);
