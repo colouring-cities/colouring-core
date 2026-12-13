@@ -6,7 +6,7 @@ import { ccConfig as ccconfig } from '../../cc-config-values';
 */
 export const commonSourceTypes = [
     "Assessed by eye/personal knowledge of the building",
-    "Assessed using professional knowledge of building or building type",
+    "Assessed using expert knowledge of building or building type",
     "Assessed using streetview photographs, satellite imagery or maps",
     "Assessed by specialist emergency group",
     "Central government record/online database",
